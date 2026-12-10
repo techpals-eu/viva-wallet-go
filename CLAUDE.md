@@ -7,7 +7,9 @@ Guidance for Claude Code working in this repository.
 `github.com/techpals-eu/viva-wallet-go` — a dependency-free Go SDK (package `vivawallet`) wrapping
 the [Viva Wallet payments API](https://developer.vivawallet.com/apis-for-payments/payment-api/).
 Flat package at the repo root; stdlib only (`go.sum` is empty). Targets go 1.17. `ginviva/` is a
-separate module (gin adapter, go 1.20+).
+separate module (gin adapter, go 1.20+). Its `go.mod` requires a published SDK version (no
+`replace`); `make work` creates a gitignored `ginviva/go.work` to build it against `../`, and CI's
+ginviva job does the same.
 
 ## Commands
 

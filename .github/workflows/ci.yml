@@ -130,6 +130,10 @@ jobs:
         with:
           go-version: ${{ matrix.go }}
           cache-dependency-path: ginviva/go.sum
+      # go.mod requires the published SDK; test against this commit's SDK instead, so an SDK
+      # change that breaks ginviva fails in the same PR.
+      - name: Use the local SDK
+        run: go work init .. .
       - name: Vet
         run: go vet ./...
       - name: Test

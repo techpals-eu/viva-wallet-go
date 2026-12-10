@@ -4,7 +4,7 @@ go 1.20
 
 require (
 	github.com/gin-gonic/gin v1.10.1
-	github.com/techpals-eu/viva-wallet-go v0.0.0-00010101000000-000000000000
+	github.com/techpals-eu/viva-wallet-go v1.1.0
 )
 
 require (
@@ -35,8 +35,3 @@ require (
 	google.golang.org/protobuf v1.34.1 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
-
-// Local development against the SDK in the parent directory. Replace directives are ignored
-// when ginviva is used as a dependency, so before tagging ginviva, require the SDK version
-// that ships webhooks.go.
-replace github.com/techpals-eu/viva-wallet-go => ../

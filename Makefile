@@ -21,6 +21,11 @@ tidy-check:
 	go mod tidy -diff
 	cd ginviva && go mod tidy -diff
 
+# work makes ginviva build against the SDK in this checkout instead of the published version
+# its go.mod requires. The go.work lives in ginviva/ (gitignored) so root commands are unaffected.
+work:
+	cd ginviva && [ -f go.work ] || go work init .. .
+
 vuln:
 	scripts/govulncheck.sh . ginviva
 
@@ -46,4 +51,4 @@ fiscal-demo:
 vet:
 	go vet ./...
 
-.PHONY: all ci lint fmt-check tidy-check vuln vet build-example clean-example test test-verbose example fiscal-demo
+.PHONY: all ci work lint fmt-check tidy-check vuln vet build-example clean-example test test-verbose example fiscal-demo

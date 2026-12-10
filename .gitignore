@@ -14,3 +14,7 @@
 # Dependency directories (remove the comment below to include it)
 # vendor/
 examp
+
+# Local workspace for developing ginviva against ../ (make work)
+go.work
+go.work.sum
